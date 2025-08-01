@@ -70,7 +70,7 @@ class Otp extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(builder: (context) => const HomeScreen()),
-                      ); // Navigate or verify logic here
+                      );
                     },
                     style: ElevatedButton.styleFrom(
                       fixedSize: const Size(134, 52),
@@ -104,12 +104,12 @@ class Otp extends StatelessWidget {
     return Container(
       width: 52,
       height: 52,
-      child: Center(child: Text(digit)),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.grey),
       ),
+      child: Center(child: Text(digit)),
     );
   }
 }
