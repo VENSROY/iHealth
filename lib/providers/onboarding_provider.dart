@@ -1,21 +1,17 @@
 import 'package:flutter/material.dart';
 
 class OnboardingProvider with ChangeNotifier {
-  final PageController _controller = PageController();
-  int _currentIndex = 0;
-
-  PageController get controller => _controller;
-  int get currentIndex => _currentIndex;
+  final PageController pageController = PageController();
 
   void onPageChanged(int index) {
-    _currentIndex = index;
-    notifyListeners(); // Notifies UI to update the page indicator.
+    // This provider currently just holds the controller.
+    // State changes are handled by the page indicator package itself.
+    // You could add logic here if needed.
   }
 
-  // It's crucial to dispose of controllers to avoid memory leaks.
   @override
   void dispose() {
-    _controller.dispose();
+    pageController.dispose();
     super.dispose();
   }
 }
